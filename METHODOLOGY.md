@@ -1,5 +1,7 @@
 # Gated Embedding Fusion methodology
 
+**How far can you get building a model with the hardware you have?**
+
 ## 1. Choose two donors
 
 Choose donors that behave differently from each other and from the native model you want to build. Look for complementary strengths in your own probes. Vocabulary compatibility and behavior diversity answer different questions. Compatibility lets the embeddings enter your model, while diversity gives it different signals to learn from.

@@ -2,8 +2,6 @@
 
 **Build your own language model in under five days on a shoestring compute budget.**
 
-Design the architecture and tokenizer yourself, then see how far you can get on the hardware you have.
-
 [Read the method](METHODOLOGY.md) · [See the Hajeri 3B results](RESULTS.md) · [Share your run](https://github.com/CULTUREYES-stack/Gated-Embedding-Fusion/discussions) · [Star the project](#star-the-project) · [Cite the work](CITATION.cff)
 
 ## Why I built it
@@ -19,6 +17,8 @@ Say you want to build a small model that explains science in clear English and A
 - **Gated Embedding Fusion uses input embeddings.** You could map the science and Arabic donors’ embedding tables to your own vocabulary, blend the tables through a learned gate, and train your own transformer and output head on your data. Then ask the same question with each donor channel emphasized and with the learned blend to see how the answers change. [Build steps and configuration](METHODOLOGY.md)
 
 ## Try it with your own donors
+
+Start with an architecture and tokenizer you design.
 
 **Two donors, one decision maker.** I think of the donors as teachers or advisors. I chose two because a model trained around a single donor may find it easier to pick up that donor’s habits, good and bad. My hypothesis was that two different donors give the native model room to learn a way of responding that is its own. They need enough vocabulary overlap to work with your tokenizer and enough differences to make the combination worth trying.
 

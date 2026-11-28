@@ -1,8 +1,10 @@
 # Historical results from Hajeri 3B
 
-These are readings and output excerpts from my runs. The run identifiers distinguish the training observations from the later gate-override test.
+**What did the model pick up, and where did it go wrong?**
 
 ## Training readings
+
+The run identifiers distinguish the training observations from the later gate-override test.
 
 | Checkpoint | Median cosine between donor embedding tables | Gate, donor A / donor B | `lm_native` |
 | --- | ---: | ---: | ---: |
