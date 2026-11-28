@@ -65,6 +65,6 @@ Use one checkpoint with the donor channels still separate. Hold the native trans
 
 To test whether using two donors helped the model learn, compare separately trained one-donor and two-donor models under a matched budget. An override at inference answers a different question. It shows how a model already trained with both inputs responds when one channel is isolated. A native-only baseline and held-out examples can help test whether any new knowledge is attributable to the donors.
 
-Report training time and serving speed separately. For the five-day challenge, give hardware, wall-clock time, and the steps you included. To measure whether folding the embeddings speeds up inference, run the open and folded versions with matched prompts, precision, and workload.
+Report training time and serving speed separately. For the 3–5-day build challenge, give hardware, wall-clock time, and the steps you included. To measure whether folding the embeddings speeds up inference, run the open and folded versions with matched prompts, precision, and workload.
 
 [Historical results](RESULTS.md) · [Discuss your run](https://github.com/CULTUREYES-stack/Gated-Embedding-Fusion/discussions)
