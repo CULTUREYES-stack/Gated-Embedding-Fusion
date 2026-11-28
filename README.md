@@ -1,10 +1,8 @@
 # Gated Embedding Fusion
 
-**Build your own language model in 3–5 days. Start with an architecture you design.**
+**Build your own language model in under five days on a shoestring compute budget.**
 
-Start with your own tokenizer, transformer, and language-model head. Choose two pretrained donors with different strengths and bring their input embeddings into your architecture through a learned gate. Calibrate and train the model you designed. Your transformer learns how to use the donor inputs, and your own head scores the next token in your vocabulary.
-
-**Two donors, one decision maker.** I think of the donors as teachers or advisors. I chose two because a model trained around a single donor may find it easier to pick up that donor’s habits, good and bad. My hypothesis was that two different donors give the native model room to learn a way of responding that is its own. They need enough vocabulary overlap to work with your tokenizer and enough differences to make the combination worth trying.
+Design the architecture and tokenizer yourself, then see how far you can get on the hardware you have.
 
 [Read the method](METHODOLOGY.md) · [See the Hajeri 3B results](RESULTS.md) · [Share your run](https://github.com/CULTUREYES-stack/Gated-Embedding-Fusion/discussions) · [Star the project](#star-the-project) · [Cite the work](CITATION.cff)
 
@@ -22,12 +20,14 @@ Say you want to build a small model that explains science in clear English and A
 
 ## Try it with your own donors
 
+**Two donors, one decision maker.** I think of the donors as teachers or advisors. I chose two because a model trained around a single donor may find it easier to pick up that donor’s habits, good and bad. My hypothesis was that two different donors give the native model room to learn a way of responding that is its own. They need enough vocabulary overlap to work with your tokenizer and enough differences to make the combination worth trying.
+
 1. Choose two donors with different behaviors and strengths. Check how much of your vocabulary you can map to each donor.
 2. Bring their input embeddings into your model’s hidden space. Blend the two channels with a trainable gate and keep your own transformer and output head.
 3. Calibrate the assembled model, then fine-tune it. Record what the gate and embeddings do across checkpoints.
 4. Run the same prompts with donor A alone, donor B alone, and the learned blend. What did your model learn from the donors? What did it make its own?
 
-Treat **3–5 days** as a build challenge. Your timeline depends on data preparation, donor and tokenizer alignment, calibration, fine-tuning, and the hardware available. Share your elapsed time, hardware, and which steps you included so others can compare their runs.
+The challenge is to get a working model in under five days and track what it costs. The timeline and compute spend depend on data preparation, donor and tokenizer alignment, calibration, fine-tuning, and hardware. Share your elapsed time, hardware, and which steps you included so others can compare their runs.
 
 The historical build gives you a concrete starting point, including the native architecture, vocabulary, donor dimensions, calibration order, and the identity instruction to **“respond to humans not messages.”** [Hajeri 3B configuration](METHODOLOGY.md#historical-hajeri-3b-configuration) · [Hajeri Trainer](https://github.com/CULTUREYES-stack/Hajeri-Trainer)
 
