@@ -18,7 +18,7 @@ At R3/U600, a response to “Write 3 sentences about Abu Dhabi” mentioned Louv
 
 ## Three conditions, one native model
 
-A later gate-override probe used the dual-donor, pre-fusion U485 checkpoint. The prompt formatting, greedy decoding, native transformer, and native LM head stayed fixed. I tested the two channels in isolation and the learned blend across five topics. Here are verbatim excerpts from the black-hole prompt:
+A later gate-override probe used the dual-donor, pre-fusion U485 checkpoint. The prompt formatting, greedy decoding, native transformer, and native LM head stayed fixed. I tested two near-isolated channels by setting the gate logit to `+10` or `−10`, and the learned blend by restoring it to about `0.0833`. The shared identity prompt asked the model to **“respond to humans not messages.”** Here are verbatim excerpts from the black-hole prompt:
 
 | Condition | Generated excerpt |
 | --- | --- |
@@ -26,7 +26,26 @@ A later gate-override probe used the dual-donor, pre-fusion U485 checkpoint. The
 | Donor B only | “A black hole is a region in space where gravity is thought to become infinite, and current physics break down, not even close to close.” |
 | Learned blend | “A black hole is a region in space where gravity is so strong that nothing, not even light, can escape from it.” |
 
-These are three outputs from Hajeri. I heard a consistent voice across the probes even when the content shifted. The full outputs also contained factual errors, including in the blended condition. The test shows that the donor input can change the response while the native transformer and head stay fixed.
+The other four topics show how the different inputs affected the same native model. The ellipses mark excerpt boundaries.
+
+| Topic | Donor A only | Donor B only | Learned blend |
+| --- | --- | --- | --- |
+| Silk Road | “The Silk Road was a long, open mountain road that ran from present-time South America to central Mexico…” | “The Silk Road was a trade and cultural event that allowed East, South, and later Central Asia to establish contact with Western Europe…” | “The Silk Road was a trade and cultural event that ran northward along the estuaryous shore of present-day Iran…” |
+| Consciousness | “The question of whether something is conscious is not one of preference or lack therein.” | “Consciousness is often defined as the subjective experience of one's own thoughts and feelings…” | “Consciousness is often defined as the subjective experience of one's own thoughts and feelings…” |
+| Desert ecosystems | “The Arabian Desert is home to more than 80% of the world's plant and animal species…” | “desert ecosystems use several adaptations to survive extreme heat and scarce water.” | “desert ecosystems adapt to extreme heat and scarce water through specialized physiological strategies.” |
+| Prime numbers | “Prime numbers are positive integers greater than 1 whose prime factors are limited to 1 and themselves…” | “prime numbers are positive integers greater than 1 whose prime factors are all 1 and itself…” | “Primal numbers are positive integers greater than 1 whose prime factors are 1 and themselves.” |
+
+A separate Abu Dhabi formatting check produced an Arabic reply in the learned-blend condition. The five main topics were answered in English in all three conditions.
+
+I heard a consistent voice across these probes even when the content shifted. The learned blend's first sentence about black holes is plain language and a clear way to address the reader. Later in the same answer it gives an incorrect size comparison. Judge the phrasing and the factual claim separately. The test shows that the donor input can change what Hajeri says while the native transformer and head stay fixed.
+
+## Negative results and tokenizer overlap
+
+Some errors were recognizable English with an unexpected word. The blended Silk Road answer used “estuaryous,” and the prime-number answer opened with “Primal numbers.” I call this kind of drift **semantic or phonetic leakage**. A response can stay in the right language and still substitute a sound-alike word or produce an odd spelling. Other failures were factual, such as the geographic claim in donor A's Silk Road answer. [How I think about the mapping and calibration](METHODOLOGY.md#vocabulary-overlap-and-semantic-or-phonetic-leakage)
+
+My earlier MLP projection study recorded vocabulary overlap from **35.7% to 52.5%** among its viable donor candidates. Even with shared vocabulary, the projection runs underperformed the calibrated host on the study's probes. The 458M two-donor variant measured **13.53 nats** of average probe cross-entropy, compared with **5.30** for the unmodified host. Those runs involved MLP projection. They show that overlap alone didn’t rescue that method. [Original MLP study](https://zenodo.org/records/20446689)
+
+The gate-override run kept the tokenizer and calibration fixed. To test whether spelling drift comes from overlap or calibration, vary the mapping for the same donor pair and compare before and after calibration on clean text. Keep a held-out set of common words, names, and multilingual prompts. Record spelling and word substitutions separately from factual accuracy. That gives other builders a way to compare what was lost in translation.
 
 ## Time and compute
 

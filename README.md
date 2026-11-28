@@ -21,9 +21,13 @@ I lost a large checkpoint and had already paid for the compute that went into it
 
 The five-day challenge is yours to run. Share your hardware, elapsed time, choices, and outputs so others can learn from the run.
 
+The historical build gives you a concrete starting point, including the native architecture, vocabulary, donor dimensions, calibration order, and the identity instruction to **“respond to humans not messages.”** [Hajeri 3B configuration](METHODOLOGY.md#historical-hajeri-3b-configuration) · [Hajeri Trainer](https://github.com/CULTUREYES-stack/Hajeri-Trainer)
+
 ## What I observed
 
-In the historical Hajeri 3B run, median cosine similarity between the two donor embedding tables rose from about **0.010** at initialization to **0.036** at R3/U600. At that checkpoint the gate blended the input channels about **52.6% / 47.4%**. In a later test, changing only the gate changed the outputs. In my reading, the responses still sounded like Hajeri. [Training readings and output excerpts](RESULTS.md)
+In the historical Hajeri 3B run, median cosine similarity between the two donor embedding tables rose from about **0.010** at initialization to **0.036** at R3/U600. At that checkpoint the gate blended the input channels about **52.6% / 47.4%**. In a later test across five topics, changing only the gate changed the outputs. In my reading, the responses still sounded like Hajeri. [Training readings and output excerpts](RESULTS.md)
+
+Some outputs stayed readable while spelling or word choice drifted. I describe that failure as *lost in translation* and share the negative results alongside the useful outputs. [Vocabulary overlap and negative results](RESULTS.md#negative-results-and-tokenizer-overlap)
 
 ## Contribute and cite
 
