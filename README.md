@@ -12,11 +12,13 @@ Start with your own tokenizer, transformer, and language-model head. Choose two 
 
 I lost a large checkpoint and had already paid for the compute that went into it. I wanted another way to build a model I controlled while learning from work that already existed. My first approach was to project donor MLP weights into a calibrated host. I published what happened across 17 iterations. The host performed worse on the probes I used. That led me to change where the donor information enters the model. [Capability Is Not in the Weights](https://zenodo.org/records/20446689)
 
-## Where it fits
+## Model merging, distillation, and gated embedding fusion
 
-- **Model merging** combines compatible checkpoint weights or fine-tuning updates. Model Soups averages fine-tuned weights, and TIES-Merging resolves conflicts between update directions before combining them. [Model Soups](https://proceedings.mlr.press/v162/wortsman22a.html) · [TIES-Merging](https://arxiv.org/abs/2306.01708)
-- **Knowledge distillation** trains a student model using a teacher’s predictions as a learning signal. [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
-- **Gated Embedding Fusion** reuses pretrained input embeddings. Map the donor tables to your vocabulary, blend them with a learned gate, and train the transformer and output head in your own architecture. You can probe each donor channel and the learned blend in the same native model. [Build steps and configuration](METHODOLOGY.md)
+Say you want to build a small model that explains science in clear English and Arabic. You know one model that handles science well and another that writes natural Arabic. What would you take from each one?
+
+- **Model merging uses checkpoint weights.** If your science and Arabic models are compatible fine-tunes of the same base, you could combine their weights or fine-tuning updates into one checkpoint. [Model Soups](https://proceedings.mlr.press/v162/wortsman22a.html) · [TIES-Merging](https://arxiv.org/abs/2306.01708)
+- **Knowledge distillation uses teacher predictions.** You could ask the teachers to explain concepts such as eclipses or gravity, then train a student using their predictions as targets. [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
+- **Gated Embedding Fusion uses input embeddings.** You could map the science and Arabic donors’ embedding tables to your own vocabulary, blend the tables through a learned gate, and train your own transformer and output head on your data. Then ask the same question with each donor channel emphasized and with the learned blend to see how the answers change. [Build steps and configuration](METHODOLOGY.md)
 
 ## Try it with your own donors
 
