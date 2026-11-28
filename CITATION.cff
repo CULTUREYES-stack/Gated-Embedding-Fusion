@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use or extend this method, please cite the version you used."
+title: "Gated Embedding Fusion"
+version: "0.1.0"
+repository-code: "https://github.com/CULTUREYES-stack/Gated-Embedding-Fusion"
+authors:
+  - family-names: "Al Hajeri"
+    given-names: "Mohamed"
+abstract: "A language-model training method that aligns two distinct donor embedding channels to a native vocabulary, blends them through a learned gate, and retains the native transformer and language-model head. Includes historical readings and gate-override results from Hajeri 3B."
+keywords:
+  - embedding fusion
+  - model merging
+  - language-model training
+  - donor embeddings
+  - vocabulary alignment
+  - calibration
