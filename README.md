@@ -48,3 +48,7 @@ If you want to follow the research or try the build challenge, use the **Star** 
 ## Acknowledgments
 
 Thanks to [NVIDIA Inception](https://www.nvidia.com/en-us/startups/) for supporting this work and to AWS for the cloud infrastructure I used to train Hajeri 3B. [@NVIDIA](https://github.com/NVIDIA) · [@aws](https://github.com/aws)
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE). Keep the copyright and license notice in copies or substantial portions.
