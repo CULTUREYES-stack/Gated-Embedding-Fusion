@@ -1,8 +1,54 @@
-# Gated Embedding Fusion
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gated-embedding-fusion-lockup-dark.svg" />
+    <img src="docs/assets/gated-embedding-fusion-lockup-light.svg" alt="Gated Embedding Fusion" width="560" height="46" />
+  </picture>
+</p>
+<h3 align="center">Build your own language model in under five days on a shoestring compute budget.</h3>
 
-**Build your own language model in under five days on a shoestring compute budget.**
+<p align="center"><img src="docs/assets/gated-embedding-fusion-hero.png" alt="Gated Embedding Fusion — the two-channel gate: donor A and donor B embeddings blended by one learned gate into a native transformer and head" width="960" /></p>
 
-[Read the method](METHODOLOGY.md) · [See the Hajeri 3B results](RESULTS.md) · [Share your run](https://github.com/CULTUREYES-stack/Gated-Embedding-Fusion/discussions) · [Star the project](#star-the-project) · [Cite the work](CITATION.cff)
+<p align="center"><strong>Two donors, one decision maker.</strong> Take input embeddings from two donor models, blend them through one learned scalar gate, and train your own transformer and head on your own data.</p>
+
+<p align="center">
+  <a href="#show-what-matters"><strong>Show what matters</strong></a> &nbsp;·&nbsp;
+  <a href="METHODOLOGY.md"><strong>Read the method</strong></a> &nbsp;·&nbsp;
+  <a href="RESULTS.md"><strong>See the Hajeri 3B results</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/CULTUREYES-stack/Gated-Embedding-Fusion/discussions"><strong>Share your run</strong></a> &nbsp;·&nbsp;
+  <a href="CITATION.cff"><strong>Cite the work</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/CULTUREYES-stack/Gated-Embedding-Fusion/stargazers"><img src="https://img.shields.io/github/stars/CULTUREYES-stack/Gated-Embedding-Fusion?style=flat-square&logo=github&label=Stars" alt="GitHub stars" /></a>
+  <a href="https://github.com/CULTUREYES-stack/Gated-Embedding-Fusion/releases"><img src="https://img.shields.io/github/v/release/CULTUREYES-stack/Gated-Embedding-Fusion?style=flat-square&label=Release" alt="Latest release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License" /></a>
+  <a href="CITATION.cff"><img src="https://img.shields.io/badge/citation-CFF-4B5563?style=flat-square" alt="Citation metadata" /></a>
+</p>
+
+<a id="show-what-matters"></a>
+## Show what matters
+
+| Where the donor information enters | What moved in the historical Hajeri 3B run |
+|---|---|
+| ![The five lines of the architecture: project donor A and donor B into the native hidden width, a sigmoid gate blends them, native transformer and LM head; beside them the recorded 3B configuration table](docs/assets/gated-embedding-fusion-gate.png) | ![Training readings: donor-table median cosine rose from about 0.010 to 0.035979 at R3/U600, the gate blended 52.585% / 47.415%, and a response mentioned Louvre Abu Dhabi](docs/assets/gated-embedding-fusion-readings.png) |
+| **Input embeddings, not weights or logits.** Model merging uses checkpoint weights; distillation uses teacher predictions; gated embedding fusion uses one scalar gate on the input channels. | **Donor similarity 0.010 → 0.036.** The gate blended the two channels about 52.6% / 47.4% at R3/U600. A response mentioned Louvre Abu Dhabi — a fact the author had not deliberately taught. |
+
+| Change only the gate, and the outputs move | Lost in translation: the negative results |
+|---|---|
+| ![Three conditions on one native model: donor A only at gate logit +10, donor B only at −10, and the learned blend at about 0.0833, with verbatim black-hole excerpts](docs/assets/gated-embedding-fusion-conditions.png) | ![Four negative-result cards: “estuaryous”, “Primal numbers”, a Silk Road answer placing the route in South America, and Louvre Abu Dhabi beside a factual error](docs/assets/gated-embedding-fusion-leakage.png) |
+| **Three conditions, one native model.** Prompt formatting, greedy decoding, native transformer and head stayed fixed. In the author’s reading, the responses still sounded like Hajeri. | **Semantic or phonetic leakage.** Readable output can still drift in spelling or swap a similar-sounding word. The earlier MLP projection study is shared too: 13.53 nats against 5.30 for the unmodified host. |
+
+| Time and compute | Try it with your own donors |
+|---|---|
+| ![Pass time bars: pass 3 1.72 h, pass 4 0.92 h, pass 5 0.39 h; pass 5 recorded a 93.3% example skip rate; the under-five-day build challenge](docs/assets/gated-embedding-fusion-compute.png) | ![The four build steps: choose two donors, map their input embeddings, calibrate and fine-tune, run the three-way comparison](docs/assets/gated-embedding-fusion-try.png) |
+| **93.3% example skip in pass 5.** The recorded 3B text SFT run used the ideas documented in Hajeri Trainer. | **Four steps and a three-way comparison.** Get a working model in under five days and track what it costs. |
+
+<details>
+<summary><strong>About the screens on this page</strong></summary>
+
+Every number and quote on these cards is copied from this repository’s own `METHODOLOGY.md`, `RESULTS.md`, and the README: the gate formula, the recorded Hajeri 3B configuration table, the training readings table, the three gate-override excerpts, the pass times, and the size of the earlier MLP projection study. Nothing is measured or generated by the doc pages themselves; the refresh is not produced at run time.
+
+</details>
 
 ## Why I built it
 
